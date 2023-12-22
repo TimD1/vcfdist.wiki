@@ -7,22 +7,24 @@ If you found a **bug** or have a **feature request**: please submit an [issue](h
 
 For information on vcfdist **updates**: check the latest [releases](https://github.com/TimD1/vcfdist/releases).
 
-If you use vcfdist in your research, please cite the following <a href="https://www.biorxiv.org/content/10.1101/2023.03.10.532078v2" target="_blank">pre-print</a>:
+If you use vcfdist in your research, please cite the following <a href="https://doi.org/10.1038/s41467-023-43876-x" target="_blank">paper</a>:
 <details>
 <summary>
-Tim Dunn and Satish Narayanasamy. “vcfdist: Accurately benchmarking phased small variant calls in human genomes”. In: bioRxiv (2023). DOI: 10.1101/2023.03.10.532078. URL: https://www.biorxiv.org/content/10.1101/2023.03.10.532078v2
+<b>[Nature Comms]</b> vcfdist: Accurately benchmarking phased small variant calls in human genomes
 </summary>
 
 <pre>
-@article {dunn2023vcfdist,
-    author = {Dunn, Tim and Narayanasamy, Satish},
-    title = {vcfdist: Accurately benchmarking phased small variant calls in human genomes},
-    elocation-id = {2023.03.10.532078},
-    year = {2023},
-    doi = {10.1101/2023.03.10.532078},
-    publisher = {Cold Spring Harbor Laboratory},
-    URL = {https://www.biorxiv.org/content/10.1101/2023.03.10.532078v2},
-    journal = {bioRxiv}
+@article{dunn2023vcfdist,
+  author={Dunn, Tim and Narayanasamy, Satish},
+  title={vcfdist: Accurately benchmarking phased small variant calls in human genomes},
+  journal={Nature Communications},
+  year={2023},
+  volume={14},
+  number={1},
+  pages={8149},
+  issn={2041-1723},
+  doi={10.1038/s41467-023-43876-x},
+  URL={https://doi.org/10.1038/s41467-023-43876-x}
 }
 </pre>
 </details>
