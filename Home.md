@@ -7,6 +7,7 @@ If you found a **bug** or have a **feature request**: please submit an [issue](h
 
 For information on vcfdist **updates**: check the latest [releases](https://github.com/TimD1/vcfdist/releases).
 
+### Citing vcfdist
 If you use vcfdist in your research, please cite the following works:
 <details>
 <summary>
