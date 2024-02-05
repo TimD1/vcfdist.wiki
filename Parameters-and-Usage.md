@@ -1,90 +1,177 @@
 ## Usage
-### vcfdist &lt;query.vcf&gt; &lt;truth.vcf&gt; &lt;ref.fasta&gt; [optional arguments]
+vcfdist &lt;query.vcf&gt; &lt;truth.vcf&gt; &lt;ref.fasta&gt; [optional arguments]
 
 ## Required Arguments
 #### query.vcf
+*type: string, default: none*
+
 phased VCF file containing variant calls to evaluate 
+
 #### truth.vcf
+*type: string, default: none*
+
 phased VCF file containing ground truth variant calls 
+
 #### ref.fasta	
+*type: string, default: none*
+
 FASTA file containing draft reference sequence 
 
 ## Optional Arguments
 
 ### Inputs/Outputs:
-#### -b, --bed &lt;STRING&gt;
+#### -b, --bed
+*type: string, default: none*
+
 BED file containing regions to evaluate
-#### -v, --verbosity &lt;INTEGER&gt; [1]
+
+#### -v, --verbosity
+*type: integer, default: 1*
+
 printing verbosity (0: succinct, 1: default, 2:verbose)
-#### -p, --prefix &lt;STRING&gt; [./]
+
+#### -p, --prefix
+*type: string, default: ./*
+
 prefix for output files (directory needs a trailing slash)
+
 #### -n, --no-output-files
+*type: flag*
+
 skip writing output files, only print summary to console
 
 ### Variant Filtering/Selection:
-#### -f, --filter &lt;STRING1,STRING2...&gt; [ALL]
+#### -f, --filter
+*type: comma-separated string, default: all variants pass filtering stage*
+
 select just variants passing these FILTERs (OR operation)
-#### -s, --smallest-variant &lt;INTEGER&gt; [1]
+
+#### -s, --smallest-variant
+*type: integer, default: 1*
+
 minimum variant size, smaller variants ignored (SNPs are size 1)
-#### -l, --largest-variant &lt;INTEGER&gt; [5000]
+
+#### -l, --largest-variant
+*type: integer, default: 5000*
+
 maximum variant size, larger variants ignored
-#### -sv, --sv-threshold &lt;INTEGER&gt; [50]
+
+#### -sv, --sv-threshold
+*type: integer, default: 50*
+
 variants of this size or larger are considered SVs, not INDELs
-#### -mn, --min-qual &lt;INTEGER&gt; [0]
+
+#### -mn, --min-qual
+*type: integer, default: 0*
+
 minimum variant quality, lower qualities ignored
-#### -mx, --max-qual &lt;INTEGER&gt; [60]
+
+#### -mx, --max-qual
+*type: integer, default: 60*
+
 maximum variant quality, higher qualities kept but thresholded
 
 ### Clustering:
-#### -c, --cluster (biwfa | size &lt;INTEGER&gt; | gap &lt;INTEGER&gt;) [size 50]
-select clustering method (see documentation for details)
-#### -i, --max-iterations &lt;INTEGER&gt; [4]
+#### -c, --cluster
+*type: string [and integer], default: size 50*
+
+select clustering method, one of: `biwfa`, `size N`, and `gap N`
+
+#### -i, --max-iterations
+*type: integer, default: 4*
+
 maximum iterations for expanding/merging clusters
 
 ### Re-Alignment:
 #### -rq, --realign-query
+*type: flag*
+
 realign query variants using Smith-Waterman parameters
+
 #### -rt, --realign-truth
+*type: flag*
+
 realign truth variants using Smith-Waterman parameters
+
 #### -ro, --realign-only
+*type: flag*
+
 standardize truth and query variant representations, then exit
-#### -x, --mismatch-penalty &lt;INTEGER&gt; [3]
+
+#### -x, --mismatch-penalty
+*type: integer, default: 3*
+
 Smith-Waterman mismatch (substitution) penalty
-#### -o, --gap-open-penalty &lt;INTEGER&gt; [2]
+
+#### -o, --gap-open-penalty
+*type: integer, default: 2*
+
 Smith-Waterman gap opening penalty
-#### -e, --gap-extend-penalty &lt;INTEGER&gt; [1]
+
+#### -e, --gap-extend-penalty
+*type: integer, default: 1*
+
 Smith-Waterman gap extension penalty
 
 ### Precision and Recall:
-#### -ct, --credit-threshold &lt;FLOAT&gt; [0.70]
+#### -ct, --credit-threshold 
+*type: float, default: 0.70*
+
 minimum partial credit to consider variant a true positive
 
 ### Phasing:
-#### -pt, --phasing-threshold &lt;FLOAT&gt; [0.60]
+#### -pt, --phasing-threshold 
+*type: float, default: 0.60*
+
 minimum fractional reduction in edit distance over other phasing in order to consider this supercluster phased
 
 ### Distance:
 #### -d, --distance
+*type: flag*
+
 flag to include alignment distance calculations, skipped by default
-#### -ex, --eval-mismatch-penalty &lt;INTEGER&gt; [3]
+
+#### -ex, --eval-mismatch-penalty
+*type: integer, default: 3*
+
 mismatch penalty (distance evaluation only)
-#### -eo, --eval-gap-open-penalty &lt;INTEGER&gt; [2]
+
+#### -eo, --eval-gap-open-penalty
+*type: integer, default: 2*
+
 gap opening penalty (distance evaluation only)
-#### -ee, --eval-gap-extend-penalty &lt;INTEGER&gt; [1]
+
+#### -ee, --eval-gap-extend-penalty
+*type: integer, default: 1*
+
 gap extension penalty (distance evaluation only)
 
 ### Utilization:
-#### -t, --max-threads &lt;INTEGER&gt; [64]
+#### -t, --max-threads
+*type: integer, default: 64*
+
 maximum threads to use for clustering and precision/recall alignment
-#### -r, --max-ram &lt;FLOAT&gt; [64.000GB]
+
+#### -r, --max-ram
+*type: float, default: 64.000*
+
 (approximate) maximum RAM to use for precision/recall alignment
 
 ### Miscellaneous:
 #### -h, --help
+*type: flag*
+
 prints a help message listing all required and optional command-line parameters
+
 #### -a, --advanced
+*type: flag*
+
 prints a help message listing all command-line parameters, including advanced options that are not recommended for most users
+
 #### -ci, --citation
+*type: flag*
 prints the BibTeX and MLA-formatted citations for vcfdist
+
+
 #### -v, --version
 prints the current version of vcfdist
