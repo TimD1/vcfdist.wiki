@@ -1,4 +1,3 @@
-## Intro
 **Welcome to the vcfdist wiki! This [wiki](https://github.com/TimD1/vcfdist/wiki) is intended to document vcfdist for both users and developers.**
 
 If you have any **questions**, **ideas**, or **feedback**: please open a new [discussion](https://github.com/TimD1/vcfdist/discussions).
