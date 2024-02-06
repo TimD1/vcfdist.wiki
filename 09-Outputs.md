@@ -1,6 +1,26 @@
-# Output `.txt` Files
-### parameters.txt
-This file stores all internal and command-line parameters used by vcfdist (for reproducibility and debugging purposes). Each line stores a single parameter in the format `parameter = value`.
+
+# Output `.vcf` Files
+### summary.vcf 
+Output summary VCF containing detailed information regarding each query and truth input variant.
+| FORMAT Tag | Name | Type | Description |
+| ---------- | ---- | ---- | ----------- |
+| GT | GenoType | string | Genotype of the current variant. |
+| BD | Benchmarking Decision | categorical | Benchmarking decision classification of the current variant (TP/FP/FN). |
+| BC | Benchmarking Credit | float | Benchmarking credit allocated to the current variant in the range [0.0, 1.0]. |
+| BK | Benchmarking Kategory | categorical | GA4GH category is assigned to 'gm' if credit == 1 (genotype match), 'lm' if credit > 0 (local match), or else '.' (no match). |
+| QQ | Quality | integer | Variant PHRED-scaled quality score. |
+| SC | SuperCluster | integer | 0-based index of supercluster in which this variant occurs, on this contig. |
+| SG | Sync Group | integer | 0-based index of the current variant's sync group in this supercluster. Variants in the same sync group are considered complex, evaluated together, and assigned a single credit value. |
+| PS | Phase Set | integer | Phase set identifier for the current variant. |
+| PB | Phase Block | integer | 0-based index of current phase block in this contig. |
+| BS | Block State | integer | Phasing state of the current phase block, which determines the truth-to-query haplotype mappings: 0 = T1Q1:T2Q2, 1 = T1Q2:T2Q1. |
+| FE | Flip Error | integer | Whether the current supercluster's phasing is flipped (1) or not (0). |
+
+### orig-query.vcf, orig-truth.vcf
+Original query and truth VCFs, as parsed by vcfdist.
+
+### query.vcf, truth.vcf
+Output query and truth VCFs, (optionally standardized by vcfdist using --realign).
 
 # Output `.tsv` Files
 `.tsv`, or tab-separated value files, are a simple text-based format used to store vcfdist's output.
@@ -33,34 +53,51 @@ Reports the size, location, and composition of each supercluster.
 | SUPERCLUSTER | integer | 0-based index of supercluster on this contig. |
 | START | integer | 0-based leftmost genomic position of this supercluster on this contig, inclusive. |
 | STOP | integer | 0-based rightmost genomic position of this supercluster on this contig, exclusive |
-| SIZE | integer | |
-| QUERY1_VARS | integer | |
-| QUERY2_VARS | integer | |
-| TRUTH1_VARS | integer | |
-| TRUTH2_VARS | integer | |
-| ORIG_ED | integer | |
-| SWAP_ED | integer | |
-| PHASE_STATE | integer | |
-| SC_PHASE | categorical | |
-| PHASE_SET | integer | |
-| PHASE_BLOCK | integer | |
-| FLIP_ERROR | integer | |
-
-| CONTIG | SUPERCLUSTER | START | STOP | SIZE | QUERY1_VARS | QUERY2_VARS | TRUTH1_VARS | TRUTH2_VARS | ORIG_ED | SWAP_ED | PHASE | PHASE_BLOCK |
-|-|-|-|-|-|-|-|-|-|-|-|-|
+| SIZE | integer | Size of this supercluster, STOP-START. |
+| QUERY1_VARS | integer | Number of variants from query haplotype 0 within this supercluster. |
+| QUERY2_VARS | integer | Number of variants from query haplotype 1 within this supercluster. |
+| TRUTH1_VARS | integer | Number of variants from truth haplotype 0 within this supercluster. |
+| TRUTH2_VARS | integer | Number of variants from truth haplotype 1 within this supercluster. |
+| ORIG_ED | integer | The minimum edit distance of this supercluster, assuming the original reported phasing is correct. |
+| SWAP_ED | integer | The minimum edit distance of this supercluster, assuming the phasing of all variants is flipped. |
+| PHASE_STATE | integer | Current phase block phasing state at this supercluster (0 = T1Q1:T2Q2, 1 = T1Q2: T2Q1). |
+| SC_PHASE | categorical | Phase state of this supercluster, based on minimum edit distances. |
+| PHASE_SET | integer | Phase set of this supercluster (`PS` tag input, genomic position of leftmost variant in phase set). |
+| PHASE_BLOCK | integer | 0-based index of phase block within this contig. |
+| FLIP_ERROR | integer | Whether this supercluster is considered a flip error (1) or not (0). |
 
 ## Precision and Recall
 ### precision-recall-summary.tsv
-High-level precision/recall overview of SNP/INDEL performance. For each category (SNP/INDEL), there is one line for performance at the chosen minimum quality score, and one line for the quality score threshold that results in the best performance.
-
-| VAR_TYPE | MIN_QUAL | TRUTH_TP | QUERY_TP | TRUTH_FN | QUERY_FP | PREC | RECALL | F1_SCORE | F1_QSCORE |
-|-|-|-|-|-|-|-|-|-|-|
+High-level precision/recall overview of SNP/INDEL/SV performance. For each category, there is one line for performance at the chosen minimum quality score, and one line for the quality score threshold that results in the best performance.
+| Column | Type | Description |
+| ------ | ---- | ----------- |
+| VAR_TYPE | categorical | Variant type category. SNP for substitutions, INDEL for variants smaller than --sv-threshold, and SV for larger variants.  |
+| MIN_QUAL | integer | Variants above this minimum quality score are used to calculate the performance metrics on this line. |
+| TRUTH_TP | integer | Total measured true positive truth variants in this variant category. |
+| QUERY_TP | integer | Total measured true positive query variants in this variant category. |
+| TRUTH_FN | integer | Total measured false negative truth variants in this variant category. |
+| QUERY_FP | integer | Total measured false positive query variants in this variant category. |
+| PREC | float | Measured variant calling precision in the range [0.0, 1.0]: QUERY_TP / (QUERY_FP + QUERY_TP). |
+| RECALL | float | Measured variant calling recall in the range [0.0, 1.0]: TRUTH_TP / (TRUTH_TP + TRUTH_FN). |
+| F1_SCORE | float | Measured variant calling F1 score in the range [0.0, 1.0]: (2*PREC*RECALL) / (PREC + RECALL). |
+| F1_QSCORE | float | PHRED-scaled measure of F1 score: -10*log10(1-F1_SCORE). |
 
 ### precision-recall.tsv
-For each category (SNP/INDEL), there is one line reporting the precison/recall performance at each possible quality score.
-
-| VAR_TYPE | MIN_QUAL | PREC | RECALL | F1_SCORE | TRUTH_TOTAL | TRUTH_TP | TRUTH_PP | TRUTH_FN | QUERY_TOTAL | QUERY_TP | QUERY_PP | QUERY_FP |
-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+For each category (SNP/INDEL/SV), there is one line reporting the precison/recall performance at each possible quality score.
+| Column | Type | Description |
+| ------ | ---- | ----------- |
+| VAR_TYPE | categorical | Variant type category. SNP for substitutions, INDEL for variants smaller than --sv-threshold, and SV for larger variants.  |
+| MIN_QUAL | integer | Variants above this minimum quality score are used to calculate the performance metrics on this line. |
+| PREC | float | Measured variant calling precision in the range [0.0, 1.0]: QUERY_TP / (QUERY_FP + QUERY_TP). |
+| RECALL | float | Measured variant calling recall in the range [0.0, 1.0]: TRUTH_TP / (TRUTH_TP + TRUTH_FN). |
+| F1_SCORE | float | Measured variant calling F1 score in the range [0.0, 1.0]: (2*PREC*RECALL) / (PREC + RECALL). |
+| F1_QSCORE | float | PHRED-scaled measure of F1 score: -10*log10(1-F1_SCORE). |
+| TRUTH_TOTAL | integer | Total truth variants in this variant category. |
+| TRUTH_TP | integer | Total measured true positive truth variants in this variant category. |
+| TRUTH_FN | integer | Total measured false negative truth variants in this variant category. |
+| QUERY_TOTAL | integer | Total query variants in this variant category. |
+| QUERY_TP | integer | Total measured true positive query variants in this variant category. |
+| QUERY_FP | integer | Total measured false positive query variants in this variant category. |
 
 ## Phasing Analysis
 ### phase-blocks.tsv
@@ -101,64 +138,45 @@ Detailed breakdown of all switch and flip errors.
 ## Alignment Distance
 ### distance-summary.tsv
 High-level alignment distance overview of SNP/INDEL performance. For each category (SNP/INDEL/ALL), there is one line for performance at the minimum, best, and maximum quality score threshold.
-
-| VAR_TYPE | MIN_QUAL | EDIT_DIST | DISTINCT_EDITS | ED_QSCORE | DE_QSCORE | ALN_QSCORE |
-|-|-|-|-|-|-|-|
+| Column | Type | Description |
+| ------ | ---- | ----------- |
+| VAR_TYPE | categorical | Variant category considered on this line (ALL/SNP/INS/DEL/INDEL). |
+| MIN_QUAL | integer | Minimum variant quality considered. |
+| EDIT_DISTANCE | integer | Total edit distance from truth sequence after query variants above MIN_QUAL are applied. |
+| DISTINCT_EDITS | integer | Total number of edits from truth sequence after query variants above MIN_QUAL are applied. |
+| ED_QSCORE | float | PHRED-scaled measure of query sequence quality in terms of edit distance: -10*log10(EDIT_DISTANCE / ORIG_EDIT_DISTANCE), where ORIG_EDIT_DISTANCE is the query edit distance from the truth sequence when no query variants are applied. |
+| DE_QSCORE | float | PHRED-scaled measure of query sequence quality in terms of distinct edits: -10*log10(DISTINCT_EDITS / TRUTH_TOTAL), where TRUTH_TOTAL is total number of truth variants. |
+| ALN_QSCORE | float | PHRED-scaled measure of query sequence quality in terms of alignment score: -10*log10(ALN_SCORE / ORIG_ALN_SCORE), where ORIG_ALN_SCORE is the query alignment score (to the truth sequence) when no query variants are applied. |
 
 ### distance.tsv
 There is one line reporting the alignment distance performance at each possible quality score.
-
-| MIN_QUAL | SUB_DE | INS_DE | DEL_DE | SUB_ED | INS_ED | DEL_ED | DISTINCT_EDITS | EDIT_DIST | ALN_SCORE | ALN_QSCORE |
-|-|-|-|-|-|-|-|-|-|-|-|
+| Column | Type | Description |
+| ------ | ---- | ----------- |
+| MIN_QUAL | integer | Minimum variant quality considered. |
+| SUB_DE | integer | Total number of substitution edits during alignment. |
+| INS_DE | integer | Total number of insertion edits during alignment. |
+| DEL_DE | integer | Total number of deletion edits during alignment. |
+| SUB_ED | integer | Total number of bases substituted during alignment. |
+| INS_ED | integer | Total number of bases inserted during alignment. |
+| DEL_ED | integer | Total number of bases deleted during alignment. |
+| DISTINCT_EDITS | integer | Total number of edits from truth sequence after query variants above MIN_QUAL are applied. |
+| EDIT_DIST | integer | Total edit distance from truth sequence after query variants above MIN_QUAL are applied. |
+| ALN_SCORE | integer | Smith-Waterman alignment score of query sequence to truth sequence, after applying query variants above MIN_QUAL.
+| ALN_QSCORE | float | PHRED-scaled measure of query sequence quality in terms of alignment score: -10*log10(ALN_SCORE / ORIG_ALN_SCORE), where ORIG_ALN_SCORE is the query alignment score (to the truth sequence) when no query variants are applied. |
 
 ### edits.tsv
 This file reports for each edit (where called query sequence differs from truth sequence) the contig, pos, hap, len, supercluster, and the quality range for which these edits occur.
+| Column | Type | Description |
+| ------ | ---- | ----------- |
+| CONTIG | string | Name of the contig on which this edit occurs. |
+| START | integer | 0-based genomic position on this contig where this edit is located. |
+| HAP | integer | Haplotype on which this edit occurs. | 
+| TYPE | categorical | Edit category type (SNP/INS/DEL). |
+| SIZE | integer | Size of the edit, in terms of reference or query bases affected. |
+| SUPERCLUSTER | integer | 0-based index of the supercluster containing the edit, on this contig. |
+| MIN_QUAL | integer | The edit is present at and above this quality score. |
+| MAX_QUAL | integer | The edit is present below this quality score. |
 
-| CONTIG | START | HAP | TYPE | SIZE | SUPERCLUSTER | MIN_QUAL | MAX_QUAL
-|-|-|-|-|-|-|-|-|
-
-# Output `.vcf` Files
-### orig-query.vcf, orig-truth.vcf
-Original query and truth VCFs, as parsed by vcfdist.
-
-### query.vcf, truth.vcf
-Output query and truth VCFs, standardized by vcfdist (at point C).
-
-### Field Descriptions
-| NAME | TYPE | DESCRIPTION |
-|------|------|--------------------------------------------------------------|
-| TYPE | string | Specific variant type (REF/SNP/INS/DEL/CPX). |
-| VAR_TYPE | string | General variant type (ALL/SNP/INDEL). |
-| ERR_TYPE | string | Classification error type (TP/FP/FN,PP). |
-| MIN_QUAL | integer | Variants with at least this quality are retained. |
-| (QUERY/TRUTH)_TOTAL | integer | Total count of query/truth variants. |
-| (QUERY/TRUTH)_TP | integer | Total count of query/truth true positive variants. |
-| (QUERY/TRUTH)_PP | integer | Total count of query/truth partial positive variants. |
-| TRUTH_FN | integer | Total count of truth false negative variants. |
-| QUERY_FP | integer | Total count of query false positive variants. |
-| PREC | float | Variant calling precision [0,1]. |
-| RECALL | float | Variant calling recall [0,1]. |
-| F1_SCORE | float | Variant calling F1-score [0,1]. |
-| (F1/ED/DE/ALN)_QSCORE | float | Quality score representation of various metrics [0,100] |
-| EDIT_DIST | integer | Edit distance between query and truth after applying eligible variants (Calculated at design point B). |
-| (SUB/INS/DEL)_ED | integer | Total edit distance for edits of a particular type. |
-| DISTINCT_EDITS | integer | Distinct edits between query and truth after applying eligible variants (Calculated at design point B). |
-| (SUB/INS/DEL)_DE | integer | Total distinct edits for edits of a particular type. |
-| ALN_SCORE | integer | Total alignment score of query to truth after applying eligible variants (Calculated at design point B). |
-| CONTIG | string | Contig which region is located on. |
-| START | integer | 0-based index of leftmost position of current region. |
-| STOP | integer | 0-based index of rightmost position of current region. |
-| HAP | integer | Haplotype of current region (0/1). |
-| SIZE | integer | Size of current region. |
-| QUAL | float | Quality of current variant. |
-| (SUPER)CLUSTER(S) | integer | Either 0-based index of or total (super)clusters in this region (per contig). |
-| (QUERY/TRUTH)(1/2)_VARS | integer | Total variants on a particular haplotype within this region. |
-| (ORIG/SWAP)_ED | integer | Total edit distance (minimum) of supercluster for both possible phasings. |
-| PHASE | char | Character representing phasing. (=/X/?) for same, swap, unknown |
-| PHASE_BLOCK | integer | 0-based index of current phase block within contig. |
-| BLOCK_STATE | integer | Current phase state for truth to query haplotype mapping (0 = T1Q1:T2Q2, 1 = T1Q2:Q2T1). |
-| POS | integer | 0-based index of position within contig. |
-| REF/ALT | string | String of reference/alternate sequence at this position. |
-| CREDIT | float | Fraction of partial credit this variant received. |
-| SYNC_GROUP | integer | 0-based index of credit grouping for variants for this supercluster and haplotype. |
-| LOCATION | string | Location of variant relative to BED regions (INSIDE/OUTSIDE/BORDER/OFF CTG)|
+# Output `.txt` Files
+### parameters.txt
+This file stores all internal and command-line parameters used by vcfdist (for reproducibility and debugging purposes). Each line stores a single parameter in the format `parameter = value`.
