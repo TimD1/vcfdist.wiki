@@ -1,10 +1,26 @@
-**Welcome to the vcfdist wiki! This [wiki](https://github.com/TimD1/vcfdist/wiki) is intended to document vcfdist for both users and developers.**
+**Welcome to the vcfdist wiki!**
 
 If you have any **questions**, **ideas**, or **feedback**: please open a new [discussion](https://github.com/TimD1/vcfdist/discussions).
 
 If you found a **bug** or have a **feature request**: please submit an [issue](https://github.com/TimD1/vcfdist/issues).
 
 For information on vcfdist **updates**: check the latest [releases](https://github.com/TimD1/vcfdist/releases).
+
+## Wiki Index
+ - [Home](https://github.com/TimD1/vcfdist/wiki/00-Home)
+ - [Overview](https://github.com/TimD1/vcfdist/wiki/01-Overview)
+   - [Parameters and Usage](https://github.com/TimD1/vcfdist/wiki/02-Parameters-and-Usage)
+   - [Variant Filtering](https://github.com/TimD1/vcfdist/wiki/03-Variant-Filtering)
+   - [VCF Normalization and Realignment](https://github.com/TimD1/vcfdist/wiki/04-VCF-Normalization-and-Realignment)
+   - [Variant Clustering](https://github.com/TimD1/vcfdist/wiki/05-Variant-Clustering)
+   - [Precision and Recall](https://github.com/TimD1/vcfdist/wiki/06-Precision-and-Recall)
+   - [Phasing Analysis](https://github.com/TimD1/vcfdist/wiki/07-Phasing-Analysis)
+   - [Alignment Distance](https://github.com/TimD1/vcfdist/wiki/08-Alignment-Distance)
+   - [Outputs](https://github.com/TimD1/vcfdist/wiki/09-Outputs)
+   - [Variant Stratification](https://github.com/TimD1/vcfdist/wiki/10-Variant-Stratification)
+ - [Implementation Notes](https://github.com/TimD1/vcfdist/wiki/11-Implementation-Notes)
+ - [Installation Help](https://github.com/TimD1/vcfdist/wiki/12-Installation-Help)
+ - [Release Instructions](https://github.com/TimD1/vcfdist/wiki/13-Release-Instructions)
 
 ### Citing vcfdist
 If you use vcfdist in your research, please cite the following works:
@@ -46,14 +62,3 @@ If you use vcfdist in your research, please cite the following works:
 }
 </pre>
 </details>
-
-## Index
- - Home
- - Overview
- - Input Parameters
- - Clustering
- - Variant Normalization / Realignment
- - Precision & Recall Calculation
- - Phasing Analysis
- - Outputs
- - Citations
