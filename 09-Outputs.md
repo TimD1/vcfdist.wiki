@@ -8,13 +8,43 @@ This file stores all internal and command-line parameters used by vcfdist (for r
 ## Variants
 ### query.tsv, truth.tsv
 Reports detailed information regarding each variant.
-
-| CONTIG | POS | HAP | REF | ALT | QUAL | TYPE | ERR_TYPE | CREDIT | CLUSTER | SUPERCLUSTER | SYNC_GROUP | LOCATION |
-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+| Column | Type | Description |
+| ------ | ---- | ----------- |
+| CONTIG | string | Name of the contig on which this variant is located. |
+| POS | integer | 0-based index of genomic position where this variant occurs on this contig. Insertions occur before this base. |
+| HAP | integer | Variant occurs on this haplotype (0 or 1 if diploid). |
+| REF | string | Reference allele of this variant. |
+| ALT | string | Alternate allele of this variant. |
+| QUAL | float | Quality score of this variant. |
+| TYPE | categorical | Type of variant (REF/SNP/INS/DEL/CPX). |
+| ERR_TYPE | categorical | Classification error type (TP/FP/FN). |
+| CREDIT | float | Fraction of partial credit (in terms of correctness) that this variant received. --credit-threshold determines whether it is a true or false positive. |
+| CLUSTER | integer | 0-based index of the cluster on the current haplotype of this contig containing this variant. |
+| SUPERCLUSTER | integer | 0-based index of the supercluster on this contig containing this variant. |
+| SYNC_GROUP | integer | 0-based index of credit grouping for variants on this haplotype and within this supercluster. |
+| LOCATION | categorical | Location of variant relative to BED regions (INSIDE/OUTSIDE/BORDER/OFF_CTG) |
 
 ## Clusters
 ### superclusters.tsv
 Reports the size, location, and composition of each supercluster.
+| Column | Type | Description |
+| ------ | ---- | ----------- |
+| CONTIG | string | Name of the contig on which this supercluster is located. |
+| SUPERCLUSTER | integer | 0-based index of supercluster on this contig. |
+| START | integer | 0-based leftmost genomic position of this supercluster on this contig, inclusive. |
+| STOP | integer | 0-based rightmost genomic position of this supercluster on this contig, exclusive |
+| SIZE | integer | |
+| QUERY1_VARS | integer | |
+| QUERY2_VARS | integer | |
+| TRUTH1_VARS | integer | |
+| TRUTH2_VARS | integer | |
+| ORIG_ED | integer | |
+| SWAP_ED | integer | |
+| PHASE_STATE | integer | |
+| SC_PHASE | categorical | |
+| PHASE_SET | integer | |
+| PHASE_BLOCK | integer | |
+| FLIP_ERROR | integer | |
 
 | CONTIG | SUPERCLUSTER | START | STOP | SIZE | QUERY1_VARS | QUERY2_VARS | TRUTH1_VARS | TRUTH2_VARS | ORIG_ED | SWAP_ED | PHASE | PHASE_BLOCK |
 |-|-|-|-|-|-|-|-|-|-|-|-|
