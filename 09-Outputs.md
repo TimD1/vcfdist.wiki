@@ -1,7 +1,7 @@
 
 # Output `.vcf` Files
 ### summary.vcf 
-Output summary VCF containing detailed information regarding each query and truth input variant.
+Output summary VCF containing detailed information regarding each query and truth input variant. Please [note](https://github.com/TimD1/vcfdist/wiki/11-Implementation-Notes) that homozygous variants are split into two heterozygous variants prior to vcfdist evaluation.
 | FORMAT Tag | Name | Type | Description |
 | ---------- | ---- | ---- | ----------- |
 | GT | GenoType | string | Genotype of the current variant. |
