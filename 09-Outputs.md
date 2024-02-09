@@ -7,14 +7,18 @@ Output summary VCF containing detailed information regarding each query and trut
 | GT | GenoType | string | Genotype of the current variant. |
 | BD | Benchmarking Decision | categorical | Benchmarking decision classification of the current variant (TP/FP/FN). |
 | BC | Benchmarking Credit | float | Benchmarking credit allocated to the current variant in the range [0.0, 1.0]. |
+| RD | Reference edit Distance | integer | Edit distance between the reference and truth sequences for this sync group. |
+| QD | Query edit Distance | integer | Edit distance between the query and truth sequences for this sync group. |
 | BK | Benchmarking Kategory | categorical | GA4GH category is assigned to 'gm' if credit == 1 (genotype match), 'lm' if credit > 0 (local match), or else '.' (no match). |
 | QQ | Quality | integer | Variant PHRED-scaled quality score. |
 | SC | SuperCluster | integer | 0-based index of supercluster in which this variant occurs, on this contig. |
-| SG | Sync Group | integer | 0-based index of the current variant's sync group in this supercluster. Variants in the same sync group are considered complex, evaluated together, and assigned a single credit value. |
+| SG | Sync Group | integer | 0-based index of the current variant's sync group in this supercluster on this haplotype. Variants in the same sync group are considered complex, evaluated together, and assigned a single credit value. |
 | PS | Phase Set | integer | Phase set identifier for the current variant. |
 | PB | Phase Block | integer | 0-based index of current phase block in this contig. |
 | BS | Block State | integer | Phasing state of the current phase block, which determines the truth-to-query haplotype mappings: 0 = T1Q1:T2Q2, 1 = T1Q2:T2Q1. |
 | FE | Flip Error | integer | Whether the current supercluster's phasing is flipped (1) or not (0). |
+
+For full false positive (FP) variants where credit is 0.0, RD and QD are missing (.) because the query variant is never aligned and there is no corresponding truth variant.
 
 ### orig-query.vcf, orig-truth.vcf
 Original query and truth VCFs, as parsed by vcfdist.
@@ -42,7 +46,11 @@ Reports detailed information regarding each variant.
 | CLUSTER | integer | 0-based index of the cluster on the current haplotype of this contig containing this variant. |
 | SUPERCLUSTER | integer | 0-based index of the supercluster on this contig containing this variant. |
 | SYNC_GROUP | integer | 0-based index of credit grouping for variants on this haplotype and within this supercluster. |
+| REF_DIST | integer | Edit distance between the reference and truth sequences for the current sync group. |
+| QUERY_DIST | integer | Edit distance between the query and truth sequences for the current sync group. |
 | LOCATION | categorical | Location of variant relative to BED regions (INSIDE/OUTSIDE/BORDER/OFF_CTG) |
+
+For full false positive (FP) variants where credit is 0.0, REF_DIST and QUERY_DIST set to 0 because the query variant is never aligned and there is no corresponding truth variant.
 
 ## Clusters
 ### superclusters.tsv
