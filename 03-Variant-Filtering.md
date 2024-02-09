@@ -2,9 +2,9 @@
 #### BED Region
 The `--bed FILENAME` option can be used to select a region to evaluate. Variants outside this region are discarded from the truth and query VCFs.
 
-Variants on the border are currently handled to match with vcfeval, but this will likely eventually be changed to match with Truvari. In the example below, the BED region is `ref 10 20`. As you can see, Truvari excludes deletions overlapping the border (including if the preceding reference base in the VCF overlaps) whereas vcfeval does not. This was done to be consistent with how most benchmarking truth BEDs were generated.
+Variants on the border are currently handled to match with vcfeval, but this will likely eventually be changed to match with Truvari. In the example below, the BED region is `ref 10 20`. As you can see, Truvari excludes deletions overlapping the border (including if the preceding reference base in the VCF overlaps) whereas vcfeval does not. This was done to be consistent with how most benchmarking truth BEDs were generated (discussion [here](https://github.com/ACEnglish/truvari/issues/193)).
 <p align="center">
-<img href="https://github.com/TimD1/vcfdist/assets/13918078/cc360f0f-aba8-42ff-859e-af0ab8633e32" alt="bed region example"/>
+<img src="https://github.com/TimD1/vcfdist/assets/13918078/cc360f0f-aba8-42ff-859e-af0ab8633e32" alt="bed region example"/>
 </p>
 
 #### Spanning deletions
