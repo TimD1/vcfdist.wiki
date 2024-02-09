@@ -5,7 +5,7 @@ vcfdist evaluates the correctness of a set of phased variant calls (variants pro
 ## Index
  - [Parameters and Usage](https://github.com/TimD1/vcfdist/wiki/02-Parameters-and-Usage)
  - [Variant Filtering](https://github.com/TimD1/vcfdist/wiki/03-Variant-Filtering)
- - [VCF Normalization and Realignment](https://github.com/TimD1/vcfdist/wiki/04-VCF-Normalization-and-Realignment)
+ - [VCF Normalization](https://github.com/TimD1/vcfdist/wiki/04-VCF-Normalization)
  - [Variant Clustering](https://github.com/TimD1/vcfdist/wiki/05-Variant-Clustering)
  - [Precision and Recall](https://github.com/TimD1/vcfdist/wiki/06-Precision-and-Recall)
  - [Phasing Analysis](https://github.com/TimD1/vcfdist/wiki/07-Phasing-Analysis)
