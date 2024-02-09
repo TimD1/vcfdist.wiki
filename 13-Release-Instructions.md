@@ -5,12 +5,13 @@ More information on previous releases of vcfdist can be found [here](https://git
 
 1. Compare against previous releases using the `run` and `demo` scripts, updating `output.txt` for `demo` if necessary
 
-2. Update `vcfdist` version in `globals.h`
+2. Update `vcfdist` version in `src/globals.h`
 
 3. Update `vcfdist` version in `README.md`
 
 4. Make final Git commit of changes
 ```bash
+git add src/globals.h README.md
 git commit -m "version bump (vX.X.X)"
 git checkout master
 git merge dev
