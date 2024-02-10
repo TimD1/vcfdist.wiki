@@ -9,7 +9,14 @@ More information on previous releases of vcfdist can be found [here](https://git
 
 3. Update `vcfdist` version in `README.md`
 
-4. Make final Git commit of changes
+4. Cache vcfdist wiki.
+```
+cd vcfdist/docs
+git clone https://github.com/TimD1/vcfdist/wiki.git vX.X.X
+rm -rf vX.X.X/.git
+```
+
+5. Make final Git commit of changes
 ```bash
 git add src/globals.h README.md
 git commit -m "version bump (vX.X.X)"
@@ -19,9 +26,9 @@ git push origin master
 git checkout dev
 ```
 
-5. Make new release and tag on Github
+6. Make new release and tag on Github
 
-6. Build and deploy new Docker image
+7. Build and deploy new Docker image
 ```bash
 cd ~/vcfdist/src
 sudo docker login -u timd1
