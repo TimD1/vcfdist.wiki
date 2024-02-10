@@ -28,19 +28,15 @@ vcfdist evaluates the correctness of a set of phased variant calls (variants pro
   <td> contains a simple self-contained vcfdist example script, including inputs and expected output</td>
 </tr>
 <tr>
-  <td> <code>pipeline</code> </td>
-  <td> contains pipeline scripts for "vcfdist: accurately benchmarking phased small variant calls" </td>
-</tr>
-<tr>
-  <td> <code>data</code> </td>
-  <td> contains output data for "vcfdist: accurately benchmarking phased small variant calls" </td>
-</tr>
-<tr>
   <td> <code>analysis</code> </td>
   <td> contains analysis scripts for "vcfdist: accurately benchmarking phased small variant calls" </td>
 </tr>
 <tr>
   <td> <code>analysis-v2</code> </td>
   <td> contains analysis scripts for "Jointly benchmarking phased small and structural variant calls with vcfdist" </td>
+</tr>
+<tr>
+  <td> <code>docs</code> </td>
+  <td> contains old wiki documentation </td>
 </tr>
 </table>
