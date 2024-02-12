@@ -27,6 +27,8 @@ Once per-supercluster phasings are assigned, a dynamic programming algorithm is 
 <img src="https://github.com/TimD1/vcfdist/assets/13918078/f3d0a11b-322a-47d6-b670-ae854fdab089" alt="phasing algorithm overview"/>
 </p>
 
+Note: The label "Supercluster Phasing Error" in the above diagram we now refer to as a supercluster flip error.
+
 #### Metric Definitions
 Phase set NG50 is the largest phased region such that all phased regions of that size and larger cover at least 50% of the genome.
 Phase block switch NGC50 is calculated similarly, but instead of only breaking regions at new phase sets, it also breaks regions when switch errors occur.
