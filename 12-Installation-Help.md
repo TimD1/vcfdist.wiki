@@ -6,10 +6,7 @@ If you encounter any problems not listed below, please open a new [issue](https:
 On Mac devices, `g++` is aliased to `clang`, which is currently not supported. Please install `g++` through [homebrew](https://brew.sh/).
 
 ### Errors with libstdc++fs
-Although `std::filesystem` is officially part of the C++17 standard library, g++ < 9.1 and llvm < 9.0 require linking to `-lstdc++fs` during compilation. If you're using g++ >= 9.1, please comment the following line in `src/Makefile` before running `make`:
-```bash
-LDLIBS += -lstdc++fs
-```
+Although `std::filesystem` is officially part of the C++17 standard library, g++ < 9.1 and llvm < 9.0 require linking to `-lstdc++fs` during compilation. If you're using g++ < 9.1, please add `-lstdc++fs` to `LDFLAGS` in `src/Makefile` before running `make`.
 
 ### Errors while loading shared libraries
 You may encounter the following error while trying to run vcfdist:
