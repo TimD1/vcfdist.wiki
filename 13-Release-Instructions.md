@@ -18,7 +18,7 @@ rm -rf vX.X.X/.git
 
 5. Make final Git commit of changes
 ```bash
-git add src/globals.h README.md
+git add src/globals.h README.md docs/
 git commit -m "version bump (vX.X.X)"
 git checkout master
 git merge dev
