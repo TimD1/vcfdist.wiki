@@ -12,7 +12,7 @@ More information on previous releases of vcfdist can be found [here](https://git
 4. Cache vcfdist wiki.
 ```
 cd vcfdist/docs
-git clone https://github.com/TimD1/vcfdist/wiki.git vX.X.X
+git clone https://github.com/TimD1/vcfdist.wiki.git vX.X.X
 rm -rf vX.X.X/.git
 ```
 
