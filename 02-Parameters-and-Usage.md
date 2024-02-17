@@ -23,7 +23,7 @@ FASTA file containing the draft reference sequence.
 ### -b, --bed
 *type: string, default: none*
 
-BED file containing regions to evaluate. Variants located on the border of a BED region are currently included in the evaluation (details [here](https://github.com/TimD1/vcfdist/wiki/03-Variant-Filtering#bed-region)).
+BED file containing regions to evaluate. Variants located on the border of a BED region are currently excluded from the evaluation (details [here](https://github.com/TimD1/vcfdist/wiki/03-Variant-Filtering#bed-region)).
 
 ### -v, --verbosity
 *type: integer, default: 1*
