@@ -165,9 +165,9 @@ Gap extension penalty (`--distance` evaluation only).
 Maximum threads to use for clustering and precision/recall alignment.
 
 ### -r, --max-ram
-*type: float, default: 64.000*
+*type: float, default: 64.00*
 
-Approximate maximum RAM to use for precision/recall alignment. Evaluation of superclusters requiring RAM usage above this threshold will still occur, but with a warning.
+Approximate maximum RAM (measured in GB) to use for precision/recall alignment. Evaluation of superclusters requiring RAM usage above this threshold will still occur, but with a warning.
 
 ## Miscellaneous:
 ### -h, --help
