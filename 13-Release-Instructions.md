@@ -38,3 +38,5 @@ sudo docker image tag timd1/vcfdist:latest timd1/vcfdist:vX.X.X
 sudo docker image push timd1/vcfdist:vX.X.X
 sudo docker image push timd1/vcfdist:latest
 ```
+
+8. Update `conda` image: no need to do anything, BiocondaBot handles new release
