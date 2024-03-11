@@ -50,11 +50,6 @@ Skip writing output files, only print summary to console.
 
 Select just variants passing these FILTERs (OR operation).
 
-### -s, --smallest-variant
-*type: integer, default: 1*
-
-Minimum variant size to be evaluated; smaller variants are ignored (SNPs are size 1).
-
 ### -l, --largest-variant
 *type: integer, default: 5000*
 
