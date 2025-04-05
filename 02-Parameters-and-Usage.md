@@ -1,6 +1,10 @@
 # Usage
 vcfdist &lt;query.vcf&gt; &lt;truth.vcf&gt; &lt;ref.fasta&gt; [optional arguments]
 
+> [!NOTE]
+> The most exact clustering algorithm (biWFA) is enabled by default. It is not recommended if your dataset includes large variants.
+> If evaluating structural variants, we recommend using `--cluster size 100 --max-supercluster-size 10000`.
+
 # Required Arguments
 ### query.vcf
 *type: string, default: none*
@@ -83,6 +87,11 @@ Gap-based clustering is the simplest and fastest clustering method: group togeth
 
 #### size N
 This is a heuristic that compromises in terms of efficiency and accuracy, basically extending the gap N heuristic to work with larger variants. Once a variant is larger than size N, the required gap to consider it independent of an adjacent variant is the size of the variant, instead of N. 
+
+### -s, --max-supercluster-size
+*type: integer, default: 10000*
+
+The maximum size of a supercluster (group of variants that are evaluated together). A larger limit will result in higher RAM usage and a longer runtime, but may lead to a more accurate evaluation for a few edge cases.
 
 ### -i, --max-iterations
 *type: integer, default: 4*
